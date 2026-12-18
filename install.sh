@@ -547,14 +547,13 @@ run_interactive_wizard() {
       if [[ -n "$existing_note" ]]; then
         tty_println "当前已检测到的笔记仓库路径: $existing_note"
       fi
+      local note_prompt="" note_in="" confirm_dir="" confirm_git=""
       while true; do
-        local note_prompt="请输入笔记 Git 仓库路径（支持 ~"
         if [[ -n "$existing_note" ]]; then
-          note_prompt="$note_prompt，直接回车沿用当前配置）: "
+          note_prompt="请输入笔记 Git 仓库路径（支持 ~，直接回车沿用当前配置）: "
         else
-          note_prompt="$note_prompt，直接回车暂不配置）: "
+          note_prompt="请输入笔记 Git 仓库路径（支持 ~，直接回车暂不配置）: "
         fi
-        local note_in
         note_in="$(prompt_tty "$note_prompt")"
         if [[ -z "$note_in" ]]; then
           NOTE_DIR=""
@@ -562,7 +561,6 @@ run_interactive_wizard() {
         fi
         note_in="$(expand_tilde "$note_in")"
         if [[ ! -d "$note_in" ]]; then
-          local confirm_dir
           confirm_dir="$(to_lower "$(prompt_tty "目录尚不存在 ($note_in)，仍要写入配置吗? [y/N]: ")")"
           if [[ "$confirm_dir" == "y" || "$confirm_dir" == "yes" ]]; then
             NOTE_DIR="$note_in"
@@ -571,7 +569,6 @@ run_interactive_wizard() {
           continue
         fi
         if command -v git >/dev/null 2>&1 && ! git -C "$note_in" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-          local confirm_git
           confirm_git="$(to_lower "$(prompt_tty "该目录还不是 Git 仓库 ($note_in)，仍要写入配置吗? [y/N]: ")")"
           if [[ "$confirm_git" == "y" || "$confirm_git" == "yes" ]]; then
             NOTE_DIR="$note_in"

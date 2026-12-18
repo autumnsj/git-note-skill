@@ -34,5 +34,8 @@
     "cursor",
     "opencode",
     "antigravity"
-  ]
+  ],
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
+  }
 }
