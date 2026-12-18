@@ -1,0 +1,76 @@
+name: Test & Publish to npm
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax check & run test suite
+        run: |
+          bash -n install.sh skills/git-note/scripts/sync-note.sh tests/run-tests.sh
+          bash tests/run-tests.sh
+
+  publish:
+    needs: test
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify NPM_TOKEN secret
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "Error: NPM_TOKEN secret is not configured in GitHub repository settings." >&2
+            exit 1
+          fi
+
+      - name: Resolve version & publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          PUBLISHED_THIS="$(npm view "${PKG_NAME}@${PKG_VER}" version 2>/dev/null || true)"
+
+          if [ -n "$PUBLISHED_THIS" ]; then
+            LATEST_VER="$(npm view "${PKG_NAME}" version 2>/dev/null || printf '%s' "$PKG_VER")"
+            NEXT_VER="$(node -e "
+              const parts = '${LATEST_VER}'.split('.').map(Number);
+              if (parts.length !== 3 || parts.some(Number.isNaN)) process.exit(1);
+              parts[2] += 1;
+              console.log(parts.join('.'));
+            ")"
+            echo "Version ${PKG_VER} already exists on npm (latest: ${LATEST_VER}); bumping to ${NEXT_VER}..."
+            npm version "$NEXT_VER" --no-git-tag-version
+          else
+            echo "Publishing version ${PKG_VER}..."
+          fi
+
+          npm publish --access public

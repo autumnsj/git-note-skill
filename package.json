@@ -1,0 +1,38 @@
+{
+  "name": "git-note-skill",
+  "version": "1.0.0",
+  "description": "Cross-agent skill (Antigravity, Claude Code, Codex, Cursor, OpenCode, Pi, Hermes, etc.) to capture engineering notes into any Git-backed Markdown knowledge base.",
+  "license": "MIT",
+  "bin": {
+    "git-note-skill": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "install.sh",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bash tests/run-tests.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/autumnsj/git-note-skill.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "git-note",
+    "markdown",
+    "knowledge-base",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "antigravity"
+  ]
+}

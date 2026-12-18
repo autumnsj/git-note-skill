@@ -1,6 +1,6 @@
 # git-note-skill
 
-Cross-agent skill (**Antigravity / Claude Code / Codex / Cursor**) to capture reusable engineering methods, troubleshooting workflows, and architecture patterns into **any Git-backed Markdown knowledge base** with automatic commit & push.
+Cross-agent skill (**Antigravity / Claude Code / Codex / Cursor / OpenCode / Pi / Hermes / OpenClaw / Windsurf / GitHub Copilot / Cline / Roo Code / Kilo Code / Amp / Goose / Kiro / Factory Droid / Augment / Trae**) to capture reusable engineering methods, troubleshooting workflows, and architecture patterns into **any Git-backed Markdown knowledge base** with automatic commit & push.
 
 - **Zero hardcoded paths**: resolves your note repository dynamically via CLI flag, environment variable, project `.git-note.env`, or global `~/.config/git-note/config`.
 - **Zero hardcoded directories**: reads your repository's own `INDEX.md`, `AGENTS.md`, `README.md`, or top-level folders before filing.
@@ -11,15 +11,27 @@ Cross-agent skill (**Antigravity / Claude Code / Codex / Cursor**) to capture re
 
 ## Quick Start
 
-### 1. Global Install (Recommended)
+### 1. Interactive Install (Recommended)
 
-Installs to `~/.agents/skills/git-note` and automatically symlinks to `~/.claude/skills/`, `~/.codex/skills/`, and `~/.cursor/skills/` (when present):
+Run via `npx` or `curl` without flags to launch the interactive wizard (choose install/update/status/uninstall, global/project scope, which agents to link, and your note repository path):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --global --note-dir /path/to/your/notes
+# Via npx
+npx git-note-skill
+
+# Or via curl (zero-dependency)
+curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash
 ```
 
-### 2. Project-Scoped Install
+### 2. Non-Interactive Global Install
+
+Installs to `~/.agents/skills/git-note` and symlinks to selected agents (`auto` links existing `~/.claude/`, `~/.codex/`, `~/.cursor/`; or specify `--agents claude,cursor`, `--agents all`, `--agents none`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --global --agents auto --note-dir /path/to/your/notes
+```
+
+### 3. Project-Scoped Install
 
 Installs only into the current project (`./.agents/skills/git-note`) and writes `./.git-note.env`:
 
@@ -27,7 +39,7 @@ Installs only into the current project (`./.agents/skills/git-note`) and writes 
 curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --project --note-dir /path/to/project-notes
 ```
 
-### 3. Update (Preserves Config)
+### 4. Update (Preserves Config)
 
 ```bash
 # Update global installation
@@ -37,14 +49,17 @@ curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/instal
 curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --update --project
 ```
 
-### 4. Status & Uninstall
+### 5. Status & Uninstall
 
 ```bash
 # Check installed version, symlinks, and resolved note repo
-curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --status --global
+npx git-note-skill --status --global
 
-# Uninstall (never deletes your config or note repository)
-curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --uninstall --global
+# Uninstall specific agent symlinks only (preserves core ~/.agents/skills/git-note)
+npx git-note-skill --uninstall --global --agents claude,opencode
+
+# Full uninstall (never deletes your config or note repository)
+npx git-note-skill --uninstall --global
 ```
 
 ### Alternative: `npx skills`
@@ -61,8 +76,21 @@ npx skills add autumnsj/git-note-skill
 
 1. `--dir <path>` CLI flag
 2. `NOTE_REPO_DIR` environment variable (also supports legacy `SJNOTE_DIR`)
-3. Project-level `.git-note.env` (searched upward from current working directory)
+3. Project-level `.git-note.env` (searched upward from current working directory; relative paths resolve against `.git-note.env`'s directory)
 4. Global `~/.config/git-note/config` (also supports legacy `~/.config/sjnote/config`)
+
+### Useful `sync-note.sh` Flags
+
+- `--pull`: pull remote changes (`git pull --rebase --autostash`) before searching or editing notes
+- `--file <path>`: stage and commit only the specified file(s) instead of all changes in the note directory
+- `--no-push`: commit locally without pushing (subsequent runs will automatically push pending local commits)
+- `--dry-run`: print resolved `NOTE_DIR` and `git status` without modifying git
+
+## Testing
+
+```bash
+bash tests/run-tests.sh
+```
 
 ---
 
