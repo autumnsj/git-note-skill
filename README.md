@@ -3,7 +3,7 @@
 Cross-agent skill (**Antigravity / Claude Code / Codex / Cursor**) to capture reusable engineering methods, troubleshooting workflows, and architecture patterns into **any Git-backed Markdown knowledge base** with automatic commit & push.
 
 - **Zero hardcoded paths**: resolves your note repository dynamically via CLI flag, environment variable, project `.git-note.env`, or global `~/.config/git-note/config`.
-- **Zero hardcoded directories**: reads your repository's own `INDEX.md`, `CLAUDE.md`, `README.md`, or top-level folders before filing.
+- **Zero hardcoded directories**: reads your repository's own `INDEX.md`, `AGENTS.md`, `README.md`, or top-level folders before filing.
 - **Full lifecycle**: supports global or project-scoped **install**, **update** (preserves your config), **status**, and **uninstall**.
 - **Standard layout**: compatible with both zero-dependency `install.sh` and `npx skills`.
 

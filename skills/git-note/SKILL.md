@@ -35,7 +35,7 @@ NOTE_DIR="$(bash "$SYNC_SCRIPT" --resolve)"
 
 按以下顺序读取目标仓库自身的约定（禁止凭记忆硬编码目录名）：
 1. 优先读取 `$NOTE_DIR/INDEX.md`；
-2. 若不存在，则读取 `$NOTE_DIR/CLAUDE.md` 或 `$NOTE_DIR/README.md`；
+2. 若不存在，则读取 `$NOTE_DIR/AGENTS.md` 或 `$NOTE_DIR/README.md`；
 3. 若都不存在，列出 `$NOTE_DIR` 下一级目录，根据现有分类就近归档。
 
 ### 3. 价值过滤与脱敏
