@@ -4,7 +4,7 @@ set -euo pipefail
 SKILL_NAME="git-note"
 DEFAULT_REPO="https://github.com/autumnsj/git-note-skill.git"
 DEFAULT_REF="main"
-ALL_AGENTS="claude codex cursor opencode pi hermes openclaw windsurf copilot cline roo kilo amp goose kiro droid augment trae"
+ALL_AGENTS="antigravity claude codex cursor opencode pi hermes openclaw windsurf copilot cline roo kilo amp goose kiro droid augment trae"
 
 ACTION="install"
 SCOPE="global"
@@ -54,8 +54,8 @@ Options:
   -i, --interactive      Force interactive wizard mode
   -y, --yes              Non-interactive mode (never prompt)
   --agents <spec>        Agent symlinks: auto (default), all, none, or comma-separated list:
-                         claude, codex, cursor, opencode, pi, hermes, openclaw, windsurf,
-                         copilot, cline, roo, kilo, amp, goose, kiro, droid, augment, trae
+                         antigravity, claude, codex, cursor, opencode, pi, hermes, openclaw,
+                         windsurf, copilot, cline, roo, kilo, amp, goose, kiro, droid, augment, trae
                          With --uninstall, specifying agents removes only those symlinks and
                          preserves the core .agents/skills/git-note directory.
   --note-dir <path>      Configure note repository path
@@ -186,7 +186,8 @@ expand_tilde() {
 
 agent_display_name() {
   case "$1" in
-    claude)   printf 'Claude Code' ;;
+    antigravity) printf 'Antigravity' ;;
+    claude)      printf 'Claude Code' ;;
     codex)    printf 'Codex' ;;
     cursor)   printf 'Cursor' ;;
     opencode) printf 'OpenCode' ;;
@@ -212,7 +213,8 @@ agent_detect_dir() {
   local id="$1"
   if [[ "$SCOPE" == "global" ]]; then
     case "$id" in
-      opencode) printf '%s/opencode' "${XDG_CONFIG_HOME:-$HOME/.config}" ;;
+      antigravity) printf '%s/.gemini/config' "$BASE_DIR" ;;
+      opencode)    printf '%s/opencode' "${XDG_CONFIG_HOME:-$HOME/.config}" ;;
       amp)      printf '%s/amp' "${XDG_CONFIG_HOME:-$HOME/.config}" ;;
       goose)    printf '%s/goose' "${XDG_CONFIG_HOME:-$HOME/.config}" ;;
       pi)       printf '%s/.pi/agent' "$BASE_DIR" ;;
@@ -225,7 +227,8 @@ agent_detect_dir() {
     esac
   else
     case "$id" in
-      copilot) printf '%s/.github' "$BASE_DIR" ;;
+      antigravity) printf '%s/.agent' "$BASE_DIR" ;;
+      copilot)     printf '%s/.github' "$BASE_DIR" ;;
       kilo)    printf '%s/.kilocode' "$BASE_DIR" ;;
       droid)   printf '%s/.factory' "$BASE_DIR" ;;
       *)       printf '%s/.%s' "$BASE_DIR" "$id" ;;
@@ -244,7 +247,7 @@ agent_symlink_target() {
     return 0
   fi
   case "$id" in
-    pi|windsurf)
+    antigravity|pi|windsurf)
       printf '../../../.agents/skills/%s' "$SKILL_NAME"
       ;;
     opencode|amp|goose)
@@ -271,6 +274,7 @@ agent_symlink_target() {
 
 map_agent_name() {
   case "$1" in
+    antigravity|agy)        printf 'antigravity' ;;
     claude|claude-code)     printf 'claude' ;;
     codex)                  printf 'codex' ;;
     cursor)                 printf 'cursor' ;;
@@ -407,24 +411,25 @@ parse_wizard_agent_selection() {
   lower="${lower//,/ }"
   for tok in $lower; do
     case "$tok" in
-      1)  mapped="claude" ;;
-      2)  mapped="codex" ;;
-      3)  mapped="cursor" ;;
-      4)  mapped="opencode" ;;
-      5)  mapped="pi" ;;
-      6)  mapped="hermes" ;;
-      7)  mapped="openclaw" ;;
-      8)  mapped="windsurf" ;;
-      9)  mapped="copilot" ;;
-      10) mapped="cline" ;;
-      11) mapped="roo" ;;
-      12) mapped="kilo" ;;
-      13) mapped="amp" ;;
-      14) mapped="goose" ;;
-      15) mapped="kiro" ;;
-      16) mapped="droid" ;;
-      17) mapped="augment" ;;
-      18) mapped="trae" ;;
+      1)  mapped="antigravity" ;;
+      2)  mapped="claude" ;;
+      3)  mapped="codex" ;;
+      4)  mapped="cursor" ;;
+      5)  mapped="opencode" ;;
+      6)  mapped="pi" ;;
+      7)  mapped="hermes" ;;
+      8)  mapped="openclaw" ;;
+      9)  mapped="windsurf" ;;
+      10) mapped="copilot" ;;
+      11) mapped="cline" ;;
+      12) mapped="roo" ;;
+      13) mapped="kilo" ;;
+      14) mapped="amp" ;;
+      15) mapped="goose" ;;
+      16) mapped="kiro" ;;
+      17) mapped="droid" ;;
+      18) mapped="augment" ;;
+      19) mapped="trae" ;;
       *)
         if ! mapped="$(map_agent_name "$tok")"; then
           return 1
@@ -512,7 +517,7 @@ run_interactive_wizard() {
     # 3. Agents selection (install / update)
     if [[ "$AGENTS_EXPLICIT" -eq 0 ]]; then
       tty_println ""
-      tty_println "标准目录 $TARGET_DIR 将始终安装（Antigravity / 通用 Agent）。"
+      tty_println "标准目录 $TARGET_DIR 将始终安装（通用 Agent 标准路径）。"
       tty_println "请选择需要额外创建软链接的智能体（可多选，逗号或空格分隔）:"
       local idx=1 id detect_dir link_dir status_tag
       for id in $ALL_AGENTS; do
@@ -535,7 +540,7 @@ run_interactive_wizard() {
           AGENTS_OPT="$sel"
           break
         fi
-        tty_println "无法识别的选项，请输入 1-18、智能体名称、a 或 n。"
+        tty_println "无法识别的选项，请输入 1-19、智能体名称、a 或 n。"
       done
     fi
 
@@ -612,7 +617,7 @@ run_interactive_wizard() {
         fi
         break
       fi
-      tty_println "无法识别的选项，请输入 1-18、智能体名称或 a。"
+      tty_println "无法识别的选项，请输入 1-19、智能体名称或 a。"
     done
   fi
 

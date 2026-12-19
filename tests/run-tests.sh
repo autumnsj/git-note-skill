@@ -376,8 +376,8 @@ test_agent_selection() {
   local h3="$ws/h3"
   mkdir -p "$h3"
   HOME="$h3" XDG_CONFIG_HOME="$h3/.config" bash "$INSTALL_SH" -y --install --global --from-local "$ws/src" --agents all >/dev/null
-  if [[ -L "$h3/.claude/skills/git-note" && -L "$h3/.codex/skills/git-note" && -L "$h3/.cursor/skills/git-note" ]]; then
-    pass "agents: --agents all links claude, codex, and cursor"
+  if [[ -L "$h3/.gemini/config/skills/git-note" && -L "$h3/.claude/skills/git-note" && -L "$h3/.codex/skills/git-note" && -L "$h3/.cursor/skills/git-note" ]]; then
+    pass "agents: --agents all links antigravity, claude, codex, and cursor"
   else
     fail "agents: --agents all missing symlinks"
   fi
@@ -389,11 +389,12 @@ test_agent_selection() {
     pass "agents: invalid --agents foo rejected"
   fi
 
-  # Global scope: all new/3-level agents resolve cleanly
+  # Global scope: all new/3-level agents resolve cleanly (using agy alias for antigravity)
   local h4="$ws/h4"
   mkdir -p "$h4"
-  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --install --global --from-local "$ws/src" --agents claude,cursor,opencode,pi,hermes,openclaw,windsurf,copilot,cline,roo,kilo,amp,goose,kiro,droid,augment,trae >/dev/null
-  if [[ -f "$h4/.config/opencode/skills/git-note/SKILL.md" && \
+  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --install --global --from-local "$ws/src" --agents agy,claude,cursor,opencode,pi,hermes,openclaw,windsurf,copilot,cline,roo,kilo,amp,goose,kiro,droid,augment,trae >/dev/null
+  if [[ -f "$h4/.gemini/config/skills/git-note/SKILL.md" && \
+        -f "$h4/.config/opencode/skills/git-note/SKILL.md" && \
         -f "$h4/.pi/agent/skills/git-note/SKILL.md" && \
         -f "$h4/.hermes/skills/git-note/SKILL.md" && \
         -f "$h4/.openclaw/skills/git-note/SKILL.md" && \
@@ -413,11 +414,12 @@ test_agent_selection() {
     fail "agents: one or more global symlinks failed to resolve"
   fi
 
-  # Project scope: opencode, pi, hermes, openclaw, windsurf, copilot, kilo, amp, goose, kiro, droid, augment resolve cleanly
+  # Project scope: antigravity, opencode, pi, hermes, openclaw, windsurf, copilot, kilo, amp, goose, kiro, droid, augment resolve cleanly
   local proj="$ws/proj"
   mkdir -p "$proj"
-  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --install --project "$proj" --from-local "$ws/src" --agents opencode,pi,hermes,openclaw,windsurf,copilot,kilo,amp,goose,kiro,droid,augment >/dev/null
-  if [[ -f "$proj/.opencode/skills/git-note/SKILL.md" && \
+  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --install --project "$proj" --from-local "$ws/src" --agents antigravity,opencode,pi,hermes,openclaw,windsurf,copilot,kilo,amp,goose,kiro,droid,augment >/dev/null
+  if [[ -f "$proj/.agent/skills/git-note/SKILL.md" && \
+        -f "$proj/.opencode/skills/git-note/SKILL.md" && \
         -f "$proj/.pi/skills/git-note/SKILL.md" && \
         -f "$proj/.hermes/skills/git-note/SKILL.md" && \
         -f "$proj/.openclaw/skills/git-note/SKILL.md" && \
@@ -435,10 +437,10 @@ test_agent_selection() {
   fi
 
   # Selective uninstall removes only selected symlinks and keeps core & others
-  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --uninstall --global --agents claude,opencode,pi >/dev/null
-  if [[ ! -L "$h4/.claude/skills/git-note" && ! -L "$h4/.config/opencode/skills/git-note" && ! -L "$h4/.pi/agent/skills/git-note" && \
+  HOME="$h4" XDG_CONFIG_HOME="$h4/.config" bash "$INSTALL_SH" -y --uninstall --global --agents antigravity,claude,opencode,pi >/dev/null
+  if [[ ! -L "$h4/.gemini/config/skills/git-note" && ! -L "$h4/.claude/skills/git-note" && ! -L "$h4/.config/opencode/skills/git-note" && ! -L "$h4/.pi/agent/skills/git-note" && \
         -L "$h4/.cursor/skills/git-note" && -L "$h4/.hermes/skills/git-note" && -d "$h4/.agents/skills/git-note" ]]; then
-    pass "agents: selective --uninstall removes only claude, opencode & pi, keeps cursor, hermes & core"
+    pass "agents: selective --uninstall removes only antigravity, claude, opencode & pi, keeps cursor, hermes & core"
   else
     fail "agents: selective --uninstall did not preserve expected files"
   fi

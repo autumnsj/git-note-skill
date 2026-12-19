@@ -30,6 +30,7 @@ done
 if [[ -z "$SYNC_SCRIPT" ]]; then
   for candidate in \
     "$HOME/.agents/skills/git-note/scripts/sync-note.sh" \
+    "$HOME/.gemini/config/skills/git-note/scripts/sync-note.sh" \
     "$HOME/.claude/skills/git-note/scripts/sync-note.sh" \
     "$HOME/.codex/skills/git-note/scripts/sync-note.sh" \
     "$HOME/.cursor/skills/git-note/scripts/sync-note.sh" \

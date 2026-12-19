@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/instal
 
 ### 2. Non-Interactive Global Install
 
-Installs to `~/.agents/skills/git-note` and symlinks to selected agents (`auto` links existing `~/.claude/`, `~/.codex/`, `~/.cursor/`; or specify `--agents claude,cursor`, `--agents all`, `--agents none`):
+Installs to `~/.agents/skills/git-note` and symlinks to selected agents (`auto` links existing `~/.gemini/config/`, `~/.claude/`, `~/.codex/`, `~/.cursor/`; or specify `--agents claude,cursor`, `--agents all`, `--agents none`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/autumnsj/git-note-skill/main/install.sh | bash -s -- --global --agents auto --note-dir /path/to/your/notes

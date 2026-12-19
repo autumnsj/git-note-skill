@@ -11,6 +11,7 @@ const installSh = path.join(pkgRoot, 'install.sh');
 const userArgs = process.argv.slice(2);
 
 const AGENTS = [
+  { id: 'antigravity', label: 'Antigravity' },
   { id: 'claude', label: 'Claude Code' },
   { id: 'codex', label: 'Codex' },
   { id: 'cursor', label: 'Cursor' },
@@ -51,6 +52,7 @@ function agentDetectDir(id, scope, baseDir) {
   const xdg = process.env.XDG_CONFIG_HOME || path.join(home, '.config');
   if (scope === 'global') {
     switch (id) {
+      case 'antigravity': return path.join(baseDir, '.gemini', 'config');
       case 'opencode': return path.join(xdg, 'opencode');
       case 'amp': return path.join(xdg, 'amp');
       case 'goose': return path.join(xdg, 'goose');
@@ -64,6 +66,7 @@ function agentDetectDir(id, scope, baseDir) {
     }
   }
   switch (id) {
+    case 'antigravity': return path.join(baseDir, '.agent');
     case 'copilot': return path.join(baseDir, '.github');
     case 'kilo': return path.join(baseDir, '.kilocode');
     case 'droid': return path.join(baseDir, '.factory');
